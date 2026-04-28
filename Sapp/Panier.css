@@ -1,0 +1,159 @@
+/* ================================================
+   Panier.css — slider latéral du panier
+   ================================================ */
+
+/* Fond semi-transparent derrière le slider */
+.panier-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1200;
+}
+.panier-overlay.open { display: block; }
+
+/* Panneau slider */
+.panier-slider {
+  position: fixed;
+  top: 0; right: 0;
+  width: 22%;
+  min-width: 280px;
+  height: 100%;
+  background: #fff;
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(105%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.18);
+}
+.panier-slider.open { transform: translateX(0); }
+
+/* En-tête */
+.panier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #696969;
+  color: #fff;
+  flex-shrink: 0;
+}
+.panier-titre {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.panier-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: background 0.15s;
+}
+.panier-close:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Corps — liste des articles */
+.panier-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.panier-vide { text-align: center; color: #aaa; font-size: 13px; margin-top: 40px; }
+
+/* Carte article */
+.panier-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f9f9f9;
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 8px;
+  position: relative;
+}
+.panier-item img { width: 100%; height: 160px; object-fit: cover; }
+.panier-item-nom  { font-size: 11px; font-weight: 600; color: #333; text-align: center; padding: 6px 8px 2px; }
+.panier-item-prix { font-size: 13px; font-weight: 700; color: #e60023; }
+
+/* Contrôle de quantité */
+.panier-item-qte { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.panier-item-qte button {
+  background: #696969;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  width: 22px; height: 22px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.panier-item-qte button:hover { background: #444; }
+.panier-item-qte span { font-size: 13px; font-weight: 600; min-width: 20px; text-align: center; }
+
+/* Bouton supprimer */
+.panier-item-suppr {
+  position: absolute;
+  top: 6px; right: 6px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 22px; height: 22px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.panier-item-suppr:hover { background: #e60023; }
+
+/* Pied de page — total et commande */
+.panier-footer {
+  padding: 14px 16px;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.panier-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.panier-total-label  { color: #555; }
+.panier-total-prix   { font-size: 16px; font-weight: 700; color: #e60023; }
+.panier-nb-articles  { font-size: 12px; color: #888; }
+
+.btn-commander {
+  width: 100%;
+  background: #3da1cc;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-commander:hover { background: #1f88b4; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .panier-slider { width: 85%; min-width: unset; }
+}

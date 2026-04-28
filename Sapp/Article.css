@@ -1,0 +1,202 @@
+/* ================================================
+   Article.css — styles de la page détail article
+   ================================================ */
+
+/* Reset page */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* NAVBAR */
+.navbarre {
+  position: relative;
+  background: rgb(109, 109, 109);
+  width: 100%;
+  height: 8vh;
+  min-height: 56px;
+  flex-shrink: 0;
+  z-index: 100;
+}
+.logo {
+  position: absolute;
+  top: 50%; left: 50%;
+  height: 90%;
+  transform: translate(-50%, -50%);
+}
+.nav-right {
+  position: absolute;
+  right: 20px; top: 50%;
+  transform: translateY(-50%);
+}
+.icon-login { height: 32px; cursor: pointer; object-fit: contain; }
+.dropdown-menu { z-index: 1100; }
+
+
+/* LAYOUT PAGE */
+.page-article { flex: 1; display: flex; overflow: hidden; }
+
+/* Colonne gauche — image */
+.col-image {
+  width: 45%;
+  background: #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  padding: 2vh 2vw;
+  gap: 2vh;
+  overflow: hidden;
+}
+.img-principale { flex: 1; overflow: hidden; border-radius: 8px; }
+.img-principale img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Miniatures */
+.img-thumbs { display: flex; gap: 1vw; flex-shrink: 0; height: 10vh; }
+.thumb {
+  flex: 1;
+  background: #444;
+  border-radius: 6px;
+  border: 2px solid #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.thumb.active,
+.thumb:hover { border-color: #198754; color: #aaa; }
+
+/* Colonne droite — infos */
+.col-info { width: 55%; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Prix et stock */
+.bloc-prix {
+  padding: 2vh 3vw 1.5vh;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  flex-shrink: 0;
+}
+.prix-val {
+  grid-column: 2;
+  font-size: clamp(22px, 2.8vw, 36px);
+  font-weight: 700;
+  color: #e60023;
+  text-align: center;
+}
+.stock-label {
+  grid-column: 3;
+  font-size: clamp(11px, 1vw, 14px);
+  color: #198754;
+  font-weight: 600;
+  text-align: right;
+}
+.stock-label.rupture { color: #e60023; }
+
+/* Nom */
+.bloc-nom { background: #d8d8d8; padding: 1.5vh 3vw; flex-shrink: 0; }
+.bloc-nom h1 {
+  font-size: clamp(40px, 1.6vw, 80px);
+  font-weight: 700;
+  text-align: center;
+  color: #333;
+  margin: 0;
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+/* Tags type / couleur / genre */
+.bloc-tags { display: flex; flex-shrink: 0; }
+.tag-item {
+  flex: 1;
+  padding: 1vh 0;
+  text-align: center;
+  font-size: clamp(15px, 1vw, 30px);
+  font-weight: 600;
+  color: #50CAFF;
+  font-family: 'Rock Salt', 'Crafty Girls', sans-serif;
+}
+.tag-type    { background: #e1e1e1; }
+.tag-couleur { background: #d9d9d9; }
+.tag-genre   { background: #e1e1e1; }
+
+/* Description */
+.bloc-description {
+  flex: 1;
+  background: #d8d8d8;
+  padding: 2.5vh 3vw;
+  overflow-y: auto;
+}
+.bloc-description p {
+  color: #000;
+  font-size: clamp(11px, 1vw, 14px);
+  line-height: 1.7;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+.bloc-description .desc-vide { color: rgba(255, 255, 255, 0.5); font-style: italic; }
+
+/* Boutons panier et retour */
+.bloc-panier {
+  padding: 2vh 3vw;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  flex-shrink: 0;
+}
+.btn-panier {
+  flex: 1;
+  background: #3da1cc;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 1.5vh 0;
+  font-size: clamp(13px, 1.2vw, 17px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-panier:hover { background: #1f88b4; }
+.btn-retour {
+  background: #696969;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 1.5vh 2vw;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.btn-retour:hover { background: #555; color: #fff; }
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  body { overflow: auto; }
+  .page-article { flex-direction: column; }
+  .col-image { width: 100%; height: 45vh; padding: 2vw; }
+  .col-info  { width: 100%; }
+  .bloc-prix,
+  .bloc-nom,
+  .bloc-panier,
+  .bloc-description { padding: 2vw 4vw; }
+}
